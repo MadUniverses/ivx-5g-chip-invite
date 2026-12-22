@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#031321">
+  <title>5G芯片开发者交流会邀请函</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="icons" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h12.2l-4.7-4.7 1.4-1.4L20.3 12l-6.4 6.1-1.4-1.4 4.7-4.7H5z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 4.2 20.2 13l-1.4 1.4-5.8-5.9v11.3h-2V8.5l-5.8 5.9L5.8 13z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2.3a7.1 7.1 0 0 0-7.1 7.1c0 5.3 7.1 12.3 7.1 12.3s7.1-7 7.1-12.3A7.1 7.1 0 0 0 12 2.3zm0 9.9a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M7 2v2H4.5A1.5 1.5 0 0 0 3 5.5v14A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5v-14A1.5 1.5 0 0 0 19.5 4H17V2h-2v2H9V2H7zm12 7v10H5V9h14z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4V6h-2v7.4l5 3 1-1.7-4-2.3z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.4 0-6 1.8-6 4v2h12v-2c0-2.2-2.6-4-6-4zm7.5-2.2a3.3 3.3 0 1 0-1.3-6.3 5.7 5.7 0 0 1 0 6.1c.4.1.8.2 1.3.2zm1 2.4c-.8 0-1.5.1-2.2.4 1.3 1 2.1 2.4 2.1 4v1.4H21v-1.8c0-2.1-1.6-4-3.5-4z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.2 4.8 5.8 5.8 5.8-5.8 1.4 1.4-5.8 5.8 5.8 5.8-1.4 1.4-5.8-5.8-5.8 5.8-1.4-1.4L10.6 12 4.8 6.2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m9.2 16.4-4-4L3.8 14l5.4 5.4L21 7.6l-1.4-1.4z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm4 14h2v1h-2v-1z"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6V6zm11 1h2v2h-2V7zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
+  </svg>
+
+  <main class="app" id="app" aria-label="5G芯片开发者交流会邀请函">
+    <!-- 页面 1：首页 / 轮播页容器 -->
+    <section class="page page-cover" id="page1" data-page="1">
+      <div class="city-bg" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="brand"><span class="brandmark">5G</span><span>CHIP DEVELOPER FORUM</span></div>
+        <span class="counter">01 / 05</span>
+      </header>
+      <div class="kicker">2024 行业交流会 · 邀请函</div>
+      <h1>以芯驱动<br>创芯共生</h1>
+      <p class="subtitle">5G芯片开发者交流会</p>
+      <div class="meta-row">
+        <span class="pill"><svg><use href="#i-cal"/></svg>2024.06.10</span>
+        <span class="pill"><svg><use href="#i-pin"/></svg>深圳 · 南山</span>
+      </div>
+
+      <div class="carousel" id="carousel" aria-label="主题图片轮播">
+        <div class="carousel-track" id="carouselTrack">
+          <figure class="slide"><img src="./assets/chip_photo.jpg" alt="5G芯片技术主题图" draggable="false"></figure>
+          <figure class="slide"><img src="./assets/chip_banner.jpg" alt="5G芯片应用场景主题图" draggable="false"></figure>
+          <figure class="slide"><img src="./assets/city.jpg" alt="科技城市主题图" draggable="false"></figure>
+        </div>
+        <div class="slide-label"><span id="slideIndex">轮播页 01 / 03</span></div>
+        <div class="carousel-ui">
+          <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="轮播页切换">
+            <button class="dot on" data-slide="0" aria-label="轮播页1"></button>
+            <button class="dot" data-slide="1" aria-label="轮播页2"></button>
+            <button class="dot" data-slide="2" aria-label="轮播页3"></button>
+          </div>
+          <div class="carousel-hint">← 左右滑动切换轮播页 →</div>
+        </div>
+      </div>
+
+      <p class="lead">面向5G芯片开发者、行业专家与企业技术负责人。</p>
+      <button class="primary-btn" type="button" data-scroll-to="2">点击开启邀请函 <svg><use href="#i-arrow"/></svg></button>
+      <div class="swipe-hint" aria-hidden="true"><svg><use href="#i-up"/></svg><span>上滑浏览下一页</span></div>
+    </section>
+
+    <!-- 页面 2：会议信息 -->
+    <section class="page" id="page2" data-page="2">
+      <header class="topbar">
+        <div class="brand"><span class="brandmark">5G</span><span>CHIP DEVELOPER FORUM</span></div>
+        <span class="counter">02 / 05</span>
+      </header>
+      <h2>会议信息</h2>
+      <div class="info-card">
+        <span class="ic-box"><svg><use href="#i-cal"/></svg></span>
+        <div><strong>2024.06.10 · 09:00—17:30</strong><small>签到时间 08:30—09:00</small></div>
+      </div>
+      <div class="info-card">
+        <span class="ic-box"><svg><use href="#i-pin"/></svg></span>
+        <div><strong>深圳市南山区高新南十道16号</strong><small>5G芯片开发者交流会 · 主会场</small></div>
+      </div>
+      <div class="button-row">
+        <button class="primary-btn" id="openMap" type="button"><svg><use href="#i-pin"/></svg>地图导航</button>
+        <button class="secondary-btn" id="openNews" type="button">最新动态 <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="section-head"><h3>5G芯片技术发展现状与趋势</h3><small>点击按钮触发交互</small></div>
+      <article class="info-article">
+        <p><strong>5G芯片将基带、射频与算力模块协同集成</strong>，持续提升能效比，为智能终端、车联网与工业互联网提供连接基础。</p>
+        <p>随着模组化和开放生态推进，芯片企业与终端、运营商之间的协同更加紧密，应用落地速度明显加快。</p>
+      </article>
+      <div class="swipe-hint" aria-hidden="true"><svg><use href="#i-up"/></svg><span>上滑查看议程</span></div>
+    </section>
+
+    <!-- 页面 3：议程安排 -->
+    <section class="page" id="page3" data-page="3">
+      <header class="topbar">
+        <div class="brand"><span class="brandmark">5G</span><span>CHIP DEVELOPER FORUM</span></div>
+        <span class="counter">03 / 05</span>
+      </header>
+      <h2>议程安排</h2>
+      <div class="date-row"><span class="pill"><svg><use href="#i-clock"/></svg>2024.06.10 · 全天</span><span>上滑事件已绑定</span></div>
+      <div class="agenda-list">
+        <div class="agenda-row"><span class="time">09:00—09:30</span><span>开幕式与主办方致辞</span></div>
+        <div class="agenda-row"><span class="time">09:30—10:15</span><span>主题演讲｜5G芯片的演进路径<small>陈铭远 · 5G射频芯片研发负责人</small></span></div>
+        <div class="agenda-row"><span class="time">10:15—10:35</span><span>茶歇与自由交流</span></div>
+        <div class="agenda-row"><span class="time">10:35—11:40</span><span>圆桌讨论｜终端、模组与芯片协同</span></div>
+        <div class="agenda-row"><span class="time">13:30—15:00</span><span>专题分享｜5G芯片与产业应用<small>林泽宇 · 物联网芯片行业资深研究员</small></span></div>
+        <div class="agenda-row"><span class="time">15:15—16:30</span><span>互动交流与经验分享</span></div>
+      </div>
+      <button class="primary-btn" type="button" data-scroll-to="4">继续上滑 · 查看嘉宾 <svg><use href="#i-arrow"/></svg></button>
+      <div class="swipe-hint" aria-hidden="true"><svg><use href="#i-up"/></svg><span>上滑认识演讲嘉宾</span></div>
+    </section>
+
+    <!-- 页面 4：嘉宾介绍 -->
+    <section class="page" id="page4" data-page="4">
+      <header class="topbar">
+        <div class="brand"><span class="brandmark">5G</span><span>CHIP DEVELOPER FORUM</span></div>
+        <span class="counter">04 / 05</span>
+      </header>
+      <h2>嘉宾介绍</h2>
+      <p class="sub">点击“查看详细”打开对应嘉宾的对象组</p>
+      <div class="guest-list">
+        <article class="guest-card">
+          <span class="badge">演讲嘉宾 01</span>
+          <img class="guest-avatar" src="./assets/guest1.jpg" alt="陈铭远">
+          <div><h3>陈铭远</h3><p>国内头部通信芯片企业首席技术专家<br>5G射频芯片研发负责人</p><button class="detail-btn" type="button" data-guest="0">查看详细 <svg><use href="#i-arrow"/></svg></button></div>
+        </article>
+        <article class="guest-card">
+          <span class="badge">演讲嘉宾 02</span>
+          <img class="guest-avatar" src="./assets/guest2.jpg" alt="林泽宇">
+          <div><h3>林泽宇</h3><p>物联网芯片行业资深研究员<br>知名半导体研究院高级工程师</p><button class="detail-btn" type="button" data-guest="1">查看详细 <svg><use href="#i-arrow"/></svg></button></div>
+        </article>
+        <article class="guest-card">
+          <span class="badge">演讲嘉宾 03</span>
+          <img class="guest-avatar" src="./assets/guest3.jpg" alt="高建明">
+          <div><h3>高建明</h3><p>国家级半导体行业协会副会长<br>通信芯片领域资深学术带头人</p><button class="detail-btn" type="button" data-guest="2">查看详细 <svg><use href="#i-arrow"/></svg></button></div>
+        </article>
+      </div>
+      <button class="primary-btn" type="button" data-scroll-to="5">上滑填写参会信息 <svg><use href="#i-arrow"/></svg></button>
+    </section>
+
+    <!-- 页面 5：报名表单 -->
+    <section class="page page-form" id="page5" data-page="5">
+      <header class="topbar">
+        <div class="brand"><span class="brandmark">5G</span><span>CHIP DEVELOPER FORUM</span></div>
+        <span class="counter">05 / 05</span>
+      </header>
+      <h2>我要参会</h2>
+      <p class="sub">填写信息并提交，系统会按字段规则校验</p>
+      <form id="signupForm" novalidate>
+        <label class="field" data-field="name">
+          <span class="label-row"><b>姓名</b><small>必填</small></span>
+          <span class="input-wrap"><svg><use href="#i-users"/></svg><input id="name" name="name" type="text" placeholder="请输入您的姓名" autocomplete="name"></span>
+        </label>
+        <label class="field" data-field="phone">
+          <span class="label-row"><b>手机号码</b><small>用于接收参会通知</small></span>
+          <span class="input-wrap"><svg><use href="#i-phone"/></svg><input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入11位手机号" autocomplete="tel"></span>
+        </label>
+        <label class="field" data-field="count">
+          <span class="label-row"><b>参会人数</b><small>含本人</small></span>
+          <span class="input-wrap"><svg><use href="#i-users"/></svg><input id="count" name="count" type="text" inputmode="numeric" placeholder="请输入您的参会人数"></span>
+        </label>
+        <label class="field" data-field="invite">
+          <span class="label-row"><b>邀请码</b><small>示例：CHIP2024</small></span>
+          <span class="input-wrap"><svg><use href="#i-ticket"/></svg><input id="invite" name="invite" type="text" placeholder="请输入邀请码" autocomplete="off"></span>
+        </label>
+        <button class="submit-btn" type="submit">提交报名 <svg><use href="#i-arrow"/></svg></button>
+        <p class="form-note">提交通过后将显示分享提示1</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 地图页 / 对象组 -->
+  <section class="overlay map-overlay" id="mapOverlay" aria-hidden="true">
+    <div class="overlay-content">
+      <header class="topbar">
+        <div class="brand"><span class="brandmark">5G</span><span>CHIP DEVELOPER FORUM</span></div>
+        <button class="round-close" type="button" data-close="mapOverlay" aria-label="关闭地图"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <h2>会场位置</h2>
+      <div class="info-card address-card">
+        <span class="ic-box"><svg><use href="#i-pin"/></svg></span>
+        <div><strong>深圳市南山区高新南十道16号</strong><small>5G芯片开发者交流会 · 主会场</small></div>
+      </div>
+      <div class="map-box" id="mapBox">
+        <svg viewBox="0 0 420 400" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="420" height="400" fill="#dff1f4"/>
+          <path d="M-20 72 C80 48 150 84 230 61 S360 35 440 56" stroke="#9fd5de" stroke-width="5" fill="none"/>
+          <path d="M-20 160 C80 136 150 176 230 154 S360 128 440 145" stroke="#b8e1e7" stroke-width="4" fill="none"/>
+          <path d="M-20 292 C80 267 155 308 235 284 S365 255 440 278" stroke="#b8e1e7" stroke-width="4" fill="none"/>
+          <path d="M78 -20 C56 86 108 166 82 272 S62 358 90 420" stroke="#afdbe3" stroke-width="4" fill="none"/>
+          <path d="M260 -20 C282 68 240 164 274 256 S300 352 282 420" stroke="#afdbe3" stroke-width="4" fill="none"/>
+          <path d="M376 -20 C352 92 396 180 370 280 S348 366 384 420" stroke="#c5e7ed" stroke-width="3" fill="none"/>
+          <path d="M-20 224 L440 206" stroke="#fff" stroke-width="18" fill="none"/>
+          <path d="M-20 224 L440 206" stroke="#f5bd6e" stroke-width="3" fill="none" stroke-dasharray="9 8"/>
+          <path d="M154 -20 L177 420" stroke="#fff" stroke-width="22" fill="none"/>
+          <path d="M154 -20 L177 420" stroke="#7fc9d6" stroke-width="2.5" fill="none" stroke-dasharray="7 8"/>
+          <rect x="190" y="38" width="64" height="42" rx="7" fill="#c8e4df"/><rect x="300" y="70" width="54" height="58" rx="7" fill="#c8e4df"/>
+          <rect x="20" y="88" width="58" height="52" rx="7" fill="#c8e4df"/><rect x="194" y="244" width="68" height="34" rx="7" fill="#c8e4df"/>
+          <rect x="308" y="232" width="52" height="44" rx="7" fill="#c8e4df"/><rect x="22" y="304" width="52" height="54" rx="7" fill="#c8e4df"/>
+          <circle cx="232" cy="166" r="56" fill="rgba(48,190,211,.13)"/><circle cx="232" cy="166" r="36" fill="rgba(48,190,211,.11)"/>
+        </svg>
+        <div class="pin-wrap" id="mapPin"><span class="pin"><svg><use href="#i-pin"/></svg></span><em>5G芯片开发者交流会主会场</em></div>
+        <div class="map-legend">高德地图组件已加载 · 点击定位可查看位置</div>
+      </div>
+      <div class="button-row">
+        <button class="primary-btn" id="locateBtn" type="button"><svg><use href="#i-pin"/></svg>定位会场</button>
+        <button class="secondary-btn" type="button" data-close="mapOverlay"><svg><use href="#i-arrow"/></svg>返回会议信息</button>
+      </div>
+      <p class="overlay-note">本页由iVX页面容器、高德地图组件和返回按钮组成。</p>
+    </div>
+  </section>
+
+  <!-- 嘉宾详情对象组 -->
+  <section class="overlay detail-overlay" id="detailOverlay" aria-hidden="true">
+    <div class="detail-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><h2>嘉宾详情对象组</h2><button class="round-close" type="button" data-close="detailOverlay" aria-label="关闭详情"><svg><use href="#i-close"/></svg></button></div>
+      <div class="profile">
+        <img id="detailAvatar" src="./assets/guest1.jpg" alt="">
+        <div><h3 id="detailName">陈铭远</h3><p id="detailRole"></p></div>
+      </div>
+      <div class="bio"><h4>嘉宾履历</h4><p id="detailBio"></p></div>
+      <div class="topic"><small>演讲主题</small><strong id="detailTopic"></strong></div>
+      <button class="primary-btn sheet-btn" type="button" data-close="detailOverlay"><svg><use href="#i-close"/></svg>关闭并返回嘉宾列表</button>
+    </div>
+  </section>
+
+  <!-- 系统提示 -->
+  <div class="system-alert" id="systemAlert" role="alertdialog" aria-modal="true" aria-hidden="true">
+    <div class="alert-box">
+      <span class="alert-icon"><svg><use href="#i-info"/></svg></span>
+      <p id="alertMessage"></p>
+      <button class="primary-btn" id="alertOk" type="button">确定</button>
+    </div>
+  </div>
+
+  <!-- 分享提示1 -->
+  <section class="overlay share-overlay" id="shareOverlay" aria-hidden="true">
+    <div class="share-arrow" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><path d="M30 76 C48 52 74 34 98 28"/><path d="m78 14 23 13-13 22"/></svg>
+    </div>
+    <div class="share-sheet">
+      <div class="sheet-handle"></div>
+      <h2>分享给同行朋友</h2>
+      <p class="sub">报名已通过，点击页面右上角“···”完成分享</p>
+      <ol class="share-steps">
+        <li><span>1</span><p>点击右上角“···”或浏览器分享按钮</p></li>
+        <li><span>2</span><p>选择“发送给朋友”或“分享到朋友圈”</p></li>
+        <li><span>3</span><p>发送邀请函链接，邀请同行报名参会</p></li>
+      </ol>
+      <button class="primary-btn" id="shareOk" type="button">我知道了 <svg><use href="#i-check"/></svg></button>
+      <button class="text-btn" id="shareBack" type="button">返回继续浏览</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
