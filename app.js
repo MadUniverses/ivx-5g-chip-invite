@@ -69,7 +69,7 @@
     currentSlide = (index + slides.length) % slides.length;
     carouselTrack.style.transform = `translateX(${-currentSlide * 100}%)`;
     dots.forEach((d, i) => d.classList.toggle('on', i === currentSlide));
-    slideIndex.textContent = `轮播页 ${String(currentSlide + 1).padStart(2, '0')} / 03`;
+    slideIndex.textContent = `5G芯片主题展播 ${String(currentSlide + 1).padStart(2, '0')} / 03`;
   }
 
   dots.forEach(dot => dot.addEventListener('click', () => setSlide(Number(dot.dataset.slide))));
