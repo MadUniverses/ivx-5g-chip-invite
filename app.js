@@ -13,29 +13,36 @@
   const systemAlert = document.getElementById('systemAlert');
   const alertMessage = document.getElementById('alertMessage');
   const shareOverlay = document.getElementById('shareOverlay');
+  const successOverlay = document.getElementById('successOverlay');
   const toast = document.getElementById('toast');
 
   const guests = [
     {
-      name: '陈铭远',
-      role: '国内头部通信芯片企业首席技术专家<br>5G射频芯片研发负责人',
+      name: '邬贺铨',
+      role: '中国工程院院士<br>光纤传送网与宽带信息网专家',
       avatar: './assets/guest1.jpg',
-      bio: '长期从事5G通信芯片架构与射频前端研发，参与多项行业标准制定，重点关注高能效芯片、终端协同与产业链合作。',
-      topic: '5G芯片的演进路径：从基带、射频到先进封装'
+      bio: '中国工程院院士，光纤传送网与宽带信息网专家，重庆邮电大学名誉校长，曾任中国工程院副院长、中国电信科学技术研究院副院长兼总工程师、中国互联网协会理事长。据公开报道，他在大会开幕式上作了题为《5G模式创新再出发》的主旨报告，并发布了2023年度“5G十大应用案例”。',
+      topic: '主旨报告《5G模式创新再出发》',
+      topicLabel: '大会发言',
+      bioTitle: '公开报道'
     },
     {
-      name: '林泽宇',
-      role: '物联网芯片行业资深研究员<br>知名半导体研究院高级工程师',
+      name: '楼阳生',
+      role: '河南省委书记<br>在开幕式上致辞',
       avatar: './assets/guest2.jpg',
-      bio: '专注低功耗物联网芯片、模组集成与行业场景验证，参与多个智能制造与车联网项目，关注芯片与应用生态的协同。',
-      topic: '5G芯片在物联网与智能制造中的应用'
+      bio: '据河南日报公开报道，2023年12月6日，2023世界5G大会在郑州国际会展中心开幕，河南省委书记楼阳生出席开幕式并致辞（来源：河南日报，2023-12-06）。',
+      topic: '出席开幕式并致辞',
+      topicLabel: '大会发言',
+      bioTitle: '公开报道'
     },
     {
-      name: '高建明',
-      role: '国家级半导体行业协会副会长<br>通信芯片领域资深学术带头人',
+      name: '邬江兴',
+      role: '中国工程院院士<br>通信与信息系统专家',
       avatar: './assets/guest3.jpg',
-      bio: '长期从事通信芯片研究与行业标准化工作，参与产业政策、人才培养和产学研协同项目，致力于推动通信芯片产业高质量发展。',
-      topic: '通信芯片产业协同与创新人才培养'
+      bio: '中国工程院院士，通信与信息系统专家，中国国家数字交换系统工程技术研究中心（NDSC）主任。据公开报道，他出席了2023世界5G大会并就网络安全创新模式等问题接受采访。',
+      topic: '网络安全创新模式',
+      topicLabel: '公开报道',
+      bioTitle: '公开报道'
     }
   ];
 
@@ -69,7 +76,7 @@
     currentSlide = (index + slides.length) % slides.length;
     carouselTrack.style.transform = `translateX(${-currentSlide * 100}%)`;
     dots.forEach((d, i) => d.classList.toggle('on', i === currentSlide));
-    slideIndex.textContent = `5G芯片主题展播 ${String(currentSlide + 1).padStart(2, '0')} / 03`;
+    slideIndex.textContent = `2023世界5G大会 ${String(currentSlide + 1).padStart(2, '0')} / 03`;
   }
 
   dots.forEach(dot => dot.addEventListener('click', () => setSlide(Number(dot.dataset.slide))));
@@ -120,7 +127,7 @@
   function closeOverlay(el) {
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
-    if (!document.querySelector('.overlay.open, .system-alert.open')) document.body.style.overflow = '';
+    if (!document.querySelector('.overlay.open, .success-overlay.open, .system-alert.open')) document.body.style.overflow = '';
   }
 
   // iVX embeds this H5 inside an iframe that can suppress native swipe scrolling.
@@ -132,7 +139,7 @@
     let navIgnore = false;
     app.addEventListener('touchstart', e => {
       if (e.touches.length !== 1) { navIgnore = true; return; }
-      if (document.querySelector('.overlay.open, .system-alert.open') || e.target.closest('.carousel, input, textarea, select')) {
+      if (document.querySelector('.overlay.open, .success-overlay.open, .system-alert.open') || e.target.closest('.carousel, input, textarea, select')) {
         navIgnore = true; return;
       }
       navIgnore = false;
@@ -171,7 +178,7 @@
   document.getElementById('locateBtn').addEventListener('click', () => {
     const pin = document.getElementById('mapPin');
     pin.classList.add('located');
-    showToast('已定位到5G芯片开发者交流会主会场');
+    showToast('已定位到郑州国际会展中心');
     setTimeout(() => pin.classList.remove('located'), 1600);
   });
   mapOverlay.addEventListener('click', e => {
@@ -195,6 +202,7 @@
   const detailRole = document.getElementById('detailRole');
   const detailBio = document.getElementById('detailBio');
   const detailTopic = document.getElementById('detailTopic');
+  const detailTopicLabel = document.getElementById('detailTopicLabel');
   document.querySelectorAll('[data-guest]').forEach(btn => {
     btn.addEventListener('click', () => {
       const g = guests[Number(btn.dataset.guest)];
@@ -204,6 +212,8 @@
       detailRole.innerHTML = g.role;
       detailBio.textContent = g.bio;
       detailTopic.textContent = g.topic;
+      detailTopicLabel.textContent = g.topicLabel;
+      document.getElementById('detailBioTitle').textContent = g.bioTitle;
       openOverlay(detailOverlay);
     });
   });
@@ -275,13 +285,20 @@
     }
     if (!invite) {
       markInvalid('invite');
-      await systemPrompt('邀请码不能为空，请填写');
+      await systemPrompt('邀请码不能为空，请填写!');
       return;
     }
-    openOverlay(shareOverlay);
+    // Course-design demo: show a local success layer, nothing is sent to a server.
+    const family = name.slice(0, 1) + (name.length > 1 ? '女士' : '先生');
+    document.getElementById('successName').textContent = name.length > 1 ? family : name;
+    document.getElementById('successCount').textContent = count + ' 人';
+    openOverlay(successOverlay);
   });
 
-  // Share prompt
+  // Success layer + share prompt
+  document.getElementById('successShare').addEventListener('click', () => { closeOverlay(successOverlay); openOverlay(shareOverlay); });
+  document.getElementById('successBack').addEventListener('click', () => { closeOverlay(successOverlay); scrollToPage(1); });
+  successOverlay.addEventListener('click', e => { if (e.target === successOverlay) closeOverlay(successOverlay); });
   document.getElementById('shareOk').addEventListener('click', () => closeOverlay(shareOverlay));
   document.getElementById('shareBack').addEventListener('click', () => {
     closeOverlay(shareOverlay);
@@ -300,7 +317,7 @@
   // Escape closes topmost layer
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    const open = document.querySelector('.system-alert.open, .share-overlay.open, .detail-overlay.open, .map-overlay.open');
+    const open = document.querySelector('.system-alert.open, .share-overlay.open, .success-overlay.open, .detail-overlay.open, .map-overlay.open');
     if (!open) return;
     if (open === systemAlert) hideSystemPrompt();
     else closeOverlay(open);
