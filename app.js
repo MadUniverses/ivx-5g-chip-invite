@@ -1,6 +1,7 @@
 (() => {
   const app = document.getElementById('app');
   const pages = [...document.querySelectorAll('.page')];
+  const embedded = window.self !== window.top;
   const carouselTrack = document.getElementById('carouselTrack');
   const slides = [...document.querySelectorAll('.slide')];
   const dots = [...document.querySelectorAll('.dot')];
@@ -43,6 +44,17 @@
     if (!target) return;
     app.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
   }
+  function getCurrentPage() {
+    const mid = app.scrollTop + app.clientHeight / 2;
+    let best = 1;
+    let distance = Infinity;
+    pages.forEach((p, i) => {
+      const center = p.offsetTop + p.offsetHeight / 2;
+      const d = Math.abs(center - mid);
+      if (d < distance) { distance = d; best = i + 1; }
+    });
+    return best;
+  }
 
   document.querySelectorAll('[data-scroll-to]').forEach(btn => {
     btn.addEventListener('click', () => scrollToPage(Number(btn.dataset.scrollTo)));
@@ -80,6 +92,24 @@
   }
   carousel.addEventListener('pointerup', finishSwipe);
   carousel.addEventListener('pointercancel', finishSwipe);
+  // Touch fallback for carousel when nested in restrictive iframes
+  let touchSlideX = null;
+  let touchSlideY = null;
+  carousel.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    touchSlideX = e.touches[0].clientX;
+    touchSlideY = e.touches[0].clientY;
+  }, { passive: true });
+  carousel.addEventListener('touchend', e => {
+    if (touchSlideX === null || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchSlideX;
+    const dy = e.changedTouches[0].clientY - touchSlideY;
+    if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) {
+      setSlide(currentSlide + (dx < 0 ? 1 : -1));
+    }
+    touchSlideX = null;
+    touchSlideY = null;
+  }, { passive: true });
 
   // Generic overlays
   function openOverlay(el) {
@@ -91,6 +121,46 @@
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
     if (!document.querySelector('.overlay.open, .system-alert.open')) document.body.style.overflow = '';
+  }
+
+  // iVX embeds this H5 inside an iframe that can suppress native swipe scrolling.
+  // In embedded mode, convert vertical swipes into explicit page navigation.
+  if (embedded) {
+    let navStartX = null;
+    let navStartY = null;
+    let navStartPage = 1;
+    let navIgnore = false;
+    app.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { navIgnore = true; return; }
+      if (document.querySelector('.overlay.open, .system-alert.open') || e.target.closest('.carousel, input, textarea, select')) {
+        navIgnore = true; return;
+      }
+      navIgnore = false;
+      navStartX = e.touches[0].clientX;
+      navStartY = e.touches[0].clientY;
+      navStartPage = getCurrentPage();
+    }, { passive: true });
+    app.addEventListener('touchmove', e => {
+      if (navIgnore || navStartY === null || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - navStartX;
+      const dy = e.touches[0].clientY - navStartY;
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) e.preventDefault();
+    }, { passive: false });
+    app.addEventListener('touchend', e => {
+      if (navIgnore || navStartY === null || !e.changedTouches.length) {
+        navStartX = navStartY = null; navIgnore = false; return;
+      }
+      const dx = e.changedTouches[0].clientX - navStartX;
+      const dy = e.changedTouches[0].clientY - navStartY;
+      if (Math.abs(dy) > 46 && Math.abs(dy) > Math.abs(dx)) {
+        const next = dy < 0 ? navStartPage + 1 : navStartPage - 1;
+        scrollToPage(Math.max(1, Math.min(pages.length, next)));
+      }
+      navStartX = navStartY = null;
+    }, { passive: true });
+    app.addEventListener('touchcancel', () => {
+      navStartX = navStartY = null; navIgnore = false;
+    }, { passive: true });
   }
   document.querySelectorAll('[data-close]').forEach(btn => {
     btn.addEventListener('click', () => closeOverlay(document.getElementById(btn.dataset.close)));
